@@ -1,0 +1,102 @@
+﻿<html>
+<head>
+<title>Gerador de Sensibilidade Free Fire</title>
+<HTA:APPLICATION
+    APPLICATIONNAME="Sensi FF"
+    BORDER="dialog"
+    CAPTION="yes"
+    SHOWINTASKBAR="yes"
+    SINGLEINSTANCE="yes"
+    SCROLL="no"
+    WINDOWSTATE="normal"
+>
+<style>
+body {
+    background: #1a1a1a;
+    color: #00ff9d;
+    font-family: Arial;
+}
+button {
+    width: 250px;
+    padding: 10px;
+    margin: 5px;
+    font-size: 16px;
+    background: #00ff9d;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+button:hover {
+    background: #00c97a;
+}
+#box {
+    margin-top: 15px;
+    padding: 10px;
+    border: 1px solid #00ff9d;
+    border-radius: 8px;
+}
+</style>
+<script>
+function rand(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function gerar(tipo) {
+    let geral, red, x2, x4, awm;
+
+    if (tipo == "media") {
+        geral = rand(55, 75);
+        red   = rand(50, 65);
+        x2    = rand(45, 55);
+        x4    = rand(40, 50);
+        awm   = rand(20, 35);
+    }
+
+    if (tipo == "alta") {
+        geral = rand(75, 95);
+        red   = rand(70, 90);
+        x2    = rand(65, 85);
+        x4    = rand(60, 80);
+        awm   = rand(30, 50);
+    }
+
+    if (tipo == "ultra") {
+        geral = rand(90, 100);
+        red   = rand(85, 100);
+        x2    = rand(80, 100);
+        x4    = rand(75, 100);
+        awm   = rand(40, 70);
+    }
+
+    if (tipo == "aleatoria") {
+        geral = rand(0,100);
+        red   = rand(0,100);
+        x2    = rand(0,100);
+        x4    = rand(0,100);
+        awm   = rand(0,100);
+    }
+
+    document.getElementById("box").innerHTML = `
+        <h3>Sensibilidade Gerada:</h3>
+        Geral: ${geral}<br>
+        Red Dot: ${red}<br>
+        2X: ${x2}<br>
+        4X: ${x4}<br>
+        AWM: ${awm}<br>
+    `;
+}
+</script>
+</head>
+
+<body>
+<h2>Gerador de Sensibilidade Free Fire</h2>
+
+<button onclick="gerar('media')">Sensi Média</button><br>
+<button onclick="gerar('alta')">Sensi Alta (Insta Player)</button><br>
+<button onclick="gerar('ultra')">Sensi Ultra Alta</button><br>
+<button onclick="gerar('aleatoria')">Gerar Totalmente Aleatória</button>
+
+<div id="box">Clique em um botão para gerar sua sensi.</div>
+
+</body>
+</html>
